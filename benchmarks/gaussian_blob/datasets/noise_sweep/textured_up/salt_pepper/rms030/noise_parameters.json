@@ -1,0 +1,22 @@
+{
+  "dataset": "textured_up__salt_pepper__rms030",
+  "case": "textured_up",
+  "noise": "salt_pepper",
+  "target_rms": 0.03,
+  "actual_rms": 0.030824817079210448,
+  "snr_db": 10.910851265181423,
+  "clipped_fraction": 0.0003733200597312096,
+  "expected_impulse_fraction": 0.002504971322223962,
+  "actual_changed_fraction": 0.0029502654720424755,
+  "seed": 20261202,
+  "case_seed_index": 1,
+  "noise_seed_index": 2,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/textured_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

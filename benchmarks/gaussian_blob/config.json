@@ -1,0 +1,83 @@
+{
+  "paths": {
+    "datasets": "datasets",
+    "generated_root": "generated"
+  },
+  "generate": {
+    "width": 98,
+    "height": 82,
+    "n_frames": 24,
+    "initial_center": [
+      37,
+      52
+    ],
+    "background_intensity": 0.15,
+    "plume_amplitude": 0.65,
+    "plume_envelope_threshold": 0.1,
+    "ground_truth_border_px": 4,
+    "texture_amplitude": 0.35,
+    "texture_period_px": 10,
+    "cases": {
+      "round_up": {
+        "sigma_x": 7,
+        "sigma_y": 7,
+        "u": 0,
+        "v": -1,
+        "textured": false
+      },
+      "elongated_up": {
+        "sigma_x": 5,
+        "sigma_y": 15,
+        "u": 0,
+        "v": -1,
+        "textured": false
+      },
+      "elongated_right": {
+        "sigma_x": 5,
+        "sigma_y": 15,
+        "u": 1,
+        "v": 0,
+        "textured": false
+      },
+      "textured_up": {
+        "sigma_x": 5,
+        "sigma_y": 15,
+        "u": 0,
+        "v": -1,
+        "textured": true
+      }
+    }
+  },
+  "noise": {
+    "types": [
+      "gaussian",
+      "laplace",
+      "salt_pepper",
+      "perlin"
+    ],
+    "target_rms": [
+      0.01,
+      0.03,
+      0.06
+    ],
+    "seed": 20261202,
+    "case_seed_order": [
+      "elongated_up",
+      "textured_up",
+      "round_up",
+      "elongated_right"
+    ],
+    "perlin_cell_sizes_px": [
+      12,
+      6
+    ],
+    "perlin_secondary_weight": 0.5,
+    "clip_range": [
+      0,
+      1
+    ]
+  },
+  "evaluate": {
+    "minimum_angular_speed": 0.1
+  }
+}

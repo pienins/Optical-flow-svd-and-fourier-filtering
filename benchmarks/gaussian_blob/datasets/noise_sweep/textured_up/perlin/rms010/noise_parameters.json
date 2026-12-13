@@ -1,0 +1,25 @@
+{
+  "dataset": "textured_up__perlin__rms010",
+  "case": "textured_up",
+  "noise": "perlin",
+  "target_rms": 0.01,
+  "actual_rms": 0.010005064663090922,
+  "snr_db": 20.684463429996814,
+  "clipped_fraction": 0.00036295005807200935,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 1,
+  "noise_seed_index": 3,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": [
+    12,
+    6
+  ],
+  "truth_source": "../../../../clean/textured_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

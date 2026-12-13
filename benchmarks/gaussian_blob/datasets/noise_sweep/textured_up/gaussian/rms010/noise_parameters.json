@@ -1,0 +1,22 @@
+{
+  "dataset": "textured_up__gaussian__rms010",
+  "case": "textured_up",
+  "noise": "gaussian",
+  "target_rms": 0.01,
+  "actual_rms": 0.009996963070800396,
+  "snr_db": 20.691499670653258,
+  "clipped_fraction": 0.00035258005641280906,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 1,
+  "noise_seed_index": 0,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/textured_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

@@ -12,10 +12,11 @@ Benchmarks are organized by flow scenario. Each scenario folder holds its source
 benchmarks/
 ├── common/metrics.py               shared metric definitions (EPE, angular error, safe statistics)
 ├── homogeneous_constant_flow/      generate.py, evaluate.py, config.json
+├── gaussian_blob/                   generate.py, evaluate.py, config.json, datasets/
 └── evaluators/                     Rankine evaluator, not yet migrated (generator missing)
 ```
 
-`motionless/`, `shear_flow/`, `rankine_vortex/` and `gaussian_blob/` will be added when their scripts are available.
+`motionless/`, `shear_flow/` and `rankine_vortex/` will be added when their scripts are available.
 
 ## Homogeneous constant flow (`benchmarks/homogeneous_constant_flow/`)
 
@@ -35,6 +36,48 @@ The evaluator derives the ground-truth folder from the same flow parameters, so 
 
 These scripts were migrated from the originals (still preserved in `Generation_testing_unfirom_flow/`). With identical settings, the migrated generator produced byte-identical frames, ground truth and `parameters.json`, and the migrated evaluator produced identical CSV, summary and plots on the same pipeline run (checked 24 Nov 2026). `tests/test_benchmarks.py` runs generate → pipeline → evaluate on a small sequence.
 
+
+## Translating Gaussian blob benchmark (`benchmarks/gaussian_blob/`)
+
+This benchmark ships 52 deterministic image sequences (4 clean, 48 noisy), 24 float32 TIFF frames each at 98 x 82 pixels. The prescribed field is a uniform finite translation, not a velocity field confined to the bright plume. The plume mask selects informative points for separate evaluation. Preview videos are intentionally not included.
+
+The clean image is $I(x,y,t)=0.15+0.65G(x,y,t)M(y,t)$, where
+$G=\exp[-((x-37-ut)^2/\sigma_x^2+(y-52-vt)^2/\sigma_y^2)/2]$.
+For textured_up, $M=1+0.35\cos(2\pi(y-52-vt)/10)$; otherwise $M=1$.
+Coordinates are image axes (+u right, +v down).
+
+| Case | sigma_x (px) | sigma_y (px) | u (px/frame) | v (px/frame) |
+|---|---:|---:|---:|---:|
+| round_up | 7 | 7 | 0 | -1 |
+| elongated_up | 5 | 15 | 0 | -1 |
+| elongated_right | 5 | 15 | 1 | 0 |
+| textured_up | 5 | 15 | 0 | -1 |
+
+The ground-truth arrays u, v, valid and plume_mask are defined at the source frame of each pair. The valid mask requires source and destination points to be at least four pixels from the image boundary (upper bound exclusive); the plume additionally requires $G\ge0.1$. The clean textured signal can reach 1.0275; the original clean images are deliberately not clipped.
+
+Noise types: Gaussian (standard deviation equal to target RMS), Laplace (scale RMS/sqrt(2)), salt-and-pepper (equal probabilities of salt and pepper; impulse rate chosen from expected squared difference), and two-scale Perlin noise (cell sizes 12 and 6 pixels, secondary weight 0.5, combined field standardized). Target RMS levels are 0.01, 0.03 and 0.06 relative to intensity range 0–1. All noisy images are clipped to [0,1], so actual RMS includes clipping. Noise parameters record actual RMS, SNR, clipping fraction, seed and indices. The RNG uses SeedSequence([20261202, case_index, noise_index]), resetting for each strength so the strengths share the underlying draws, but successive frames use separate draws. Order is explicit in the benchmark config.
+
+The dataset directory has clean/<case>/frames/ and noise_sweep/<case>/<noise>/<rms>/frames/. Ground truth is stored once per clean case; each noisy dataset has a portable relative truth_source in its noise_parameters.json. In particular rms010 denotes target RMS 0.01. No duplicated ground truth is necessary.
+
+Use shipped images directly, or regenerate without modifying them:
+
+```bash
+python benchmarks/gaussian_blob/generate.py --mode all
+```
+
+The default output is benchmarks/gaussian_blob/generated/ (ignored by Git). Choose --mode clean or --mode noise to generate only that category; noise-only defaults to shipped clean images, or accepts --clean-root. Existing generated directories are refused rather than overwritten. Set --config to use a modified benchmark configuration.
+
+For optical flow, copy the repository root config.json to a new file, set paths.input_images to the chosen frames directory and paths.output_root to a writable results directory (paths relative to that config file), set run.MaxFramePairs to null, diagnostics.SaveValidationData to true and visualization.VelocityInversion to 1. Then run:
+
+```bash
+python run.py --config /path/to/pipeline_config.json
+python benchmarks/gaussian_blob/evaluate.py --dataset clean/elongated_up --run-dir /path/to/elongated_up_run_1
+```
+
+For a noisy dataset select e.g. --dataset noise_sweep/elongated_up/gaussian/rms030 and the actual pipeline run directory. The current pipeline names noisy output folders from the RMS leaf, e.g. rms030_run_1, so use unique run IDs or separate output roots for different cases and noise types. No changes to the optical-flow algorithm are required. The evaluator writes vector_errors.csv, per_frame_metrics.csv, summary.csv/json and two validation plots to gaussian_blob_validation inside the run directory (or --output). It accepts a full absolute dataset path for regenerated data. It requires a complete consecutive run, integer sample coordinates, and VelocityInversion=1. If recorded input paths still exist, it checks that input TIFFs match; otherwise the user must verify dataset identity.
+
+Report all-valid, plume and outside-plume regions separately. EPE is the Euclidean displacement error; report raw, processed, all-finite and retained errors, plus retention relative to all truth-valid sampled points. Angle is undefined for speeds below 0.1 px/frame (configurable); report angular coverage. Component bias is estimate minus truth. Parallel recovery is 100 times the estimated displacement projected onto truth divided by squared true speed. Low forward-backward error and high retention do not establish accuracy, especially for axial motion of elongated smooth plumes. Background outside the plume is weakly textured but still has prescribed translation; do not score it against zero motion.
+
 ## Rankine vortex benchmark
 
 A Rankine vortex has piecewise tangential speed
@@ -50,7 +93,7 @@ The Rankine evaluator expects `true_vector_values.npz` keys `u_gt`, `v_gt`, `spe
 
 ## Evaluators
 
-Both evaluators read `validation_*.npz`, look up ground truth at the sampled `x`, `y`, and report per-pair and summary metrics, with a 24-pixel interior exclusion by default. The Rankine evaluator (`benchmarks/evaluators/evaluate_2wcf_rankine_test.py`) additionally uses a minimum true speed of 0.25 px/frame for angular/relative error, 14 radial bins, radial/tangential bias, center error and a binned core-radius proxy. It has not been migrated yet: **edit `SYNTHETIC_TEST_DIR` and `PIPELINE_OUTPUT_DIR`** in the script before use, and it still contains its own copies of the metric functions.
+The homogeneous and Rankine evaluators read `validation_*.npz`, look up ground truth at the sampled `x`, `y`, and report per-pair and summary metrics, with a 24-pixel interior exclusion by default. The Rankine evaluator (`benchmarks/evaluators/evaluate_2wcf_rankine_test.py`) additionally uses a minimum true speed of 0.25 px/frame for angular/relative error, 14 radial bins, radial/tangential bias, center error and a binned core-radius proxy. It has not been migrated yet: **edit `SYNTHETIC_TEST_DIR` and `PIPELINE_OUTPUT_DIR`** in the script before use, and it still contains its own copies of the metric functions.
 
 ### Metrics
 

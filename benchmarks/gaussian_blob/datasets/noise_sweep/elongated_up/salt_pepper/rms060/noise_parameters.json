@@ -1,0 +1,22 @@
+{
+  "dataset": "elongated_up__salt_pepper__rms060",
+  "case": "elongated_up",
+  "noise": "salt_pepper",
+  "target_rms": 0.06,
+  "actual_rms": 0.060086048729605705,
+  "snr_db": 4.823023329314703,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": 0.010040961739416,
+  "actual_changed_fraction": 0.010110751617720258,
+  "seed": 20261202,
+  "case_seed_index": 0,
+  "noise_seed_index": 2,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/elongated_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

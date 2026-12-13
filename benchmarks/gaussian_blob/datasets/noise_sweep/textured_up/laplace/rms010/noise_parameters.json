@@ -1,0 +1,22 @@
+{
+  "dataset": "textured_up__laplace__rms010",
+  "case": "textured_up",
+  "noise": "laplace",
+  "target_rms": 0.01,
+  "actual_rms": 0.010004205117120081,
+  "snr_db": 20.68520967626448,
+  "clipped_fraction": 0.00036295005807200935,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999792599966816,
+  "seed": 20261202,
+  "case_seed_index": 1,
+  "noise_seed_index": 1,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/textured_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

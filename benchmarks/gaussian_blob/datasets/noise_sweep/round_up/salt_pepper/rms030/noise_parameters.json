@@ -1,0 +1,22 @@
+{
+  "dataset": "round_up__salt_pepper__rms030",
+  "case": "round_up",
+  "noise": "salt_pepper",
+  "target_rms": 0.03,
+  "actual_rms": 0.03011156153060018,
+  "snr_db": 9.160448192274245,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": 0.002478236534692617,
+  "actual_changed_fraction": 0.0024888003982080635,
+  "seed": 20261202,
+  "case_seed_index": 2,
+  "noise_seed_index": 2,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/round_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

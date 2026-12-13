@@ -1,0 +1,22 @@
+{
+  "dataset": "elongated_right__gaussian__rms030",
+  "case": "elongated_right",
+  "noise": "gaussian",
+  "target_rms": 0.03,
+  "actual_rms": 0.030019098503363043,
+  "snr_db": 10.855231613636178,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 1.0,
+  "seed": 20261202,
+  "case_seed_index": 3,
+  "noise_seed_index": 0,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/elongated_right/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

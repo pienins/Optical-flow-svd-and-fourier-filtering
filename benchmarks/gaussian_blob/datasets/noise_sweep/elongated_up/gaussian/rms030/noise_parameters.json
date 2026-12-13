@@ -1,0 +1,22 @@
+{
+  "dataset": "elongated_up__gaussian__rms030",
+  "case": "elongated_up",
+  "noise": "gaussian",
+  "target_rms": 0.03,
+  "actual_rms": 0.030020429723295456,
+  "snr_db": 10.850158150543992,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 0,
+  "noise_seed_index": 0,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/elongated_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

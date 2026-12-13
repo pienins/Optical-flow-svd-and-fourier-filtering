@@ -1,0 +1,25 @@
+{
+  "dataset": "elongated_right__perlin__rms010",
+  "case": "elongated_right",
+  "noise": "perlin",
+  "target_rms": 0.01,
+  "actual_rms": 0.01000000000796949,
+  "snr_db": 20.40318452482331,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999792599966816,
+  "seed": 20261202,
+  "case_seed_index": 3,
+  "noise_seed_index": 3,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": [
+    12,
+    6
+  ],
+  "truth_source": "../../../../clean/elongated_right/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

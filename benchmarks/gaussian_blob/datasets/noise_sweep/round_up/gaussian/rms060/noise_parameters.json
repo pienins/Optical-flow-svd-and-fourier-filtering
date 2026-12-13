@@ -1,0 +1,22 @@
+{
+  "dataset": "round_up__gaussian__rms060",
+  "case": "round_up",
+  "noise": "gaussian",
+  "target_rms": 0.06,
+  "actual_rms": 0.05976805259524765,
+  "snr_db": 3.2057316370710964,
+  "clipped_fraction": 0.005314625850340136,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 2,
+  "noise_seed_index": 0,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/round_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}
