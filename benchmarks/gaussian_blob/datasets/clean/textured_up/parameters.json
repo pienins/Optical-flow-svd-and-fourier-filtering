@@ -1,0 +1,13 @@
+{
+  "width": 98,
+  "height": 82,
+  "frames": 24,
+  "sigma_x": 5.0,
+  "sigma_y": 15.0,
+  "u": 0.0,
+  "v": -1.0,
+  "axial_texture": true,
+  "truth": "analytic translation, image axes x right y down",
+  "plume_mask": "Gaussian envelope >= 0.1",
+  "intensity": "fixed background and amplitude; no noise or diffusion"
+}

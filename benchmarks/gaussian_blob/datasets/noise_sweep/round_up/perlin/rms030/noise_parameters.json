@@ -1,0 +1,25 @@
+{
+  "dataset": "round_up__perlin__rms030",
+  "case": "round_up",
+  "noise": "perlin",
+  "target_rms": 0.03,
+  "actual_rms": 0.03000000000360301,
+  "snr_db": 9.192688653149796,
+  "clipped_fraction": 0.0,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 2,
+  "noise_seed_index": 3,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": [
+    12,
+    6
+  ],
+  "truth_source": "../../../../clean/round_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

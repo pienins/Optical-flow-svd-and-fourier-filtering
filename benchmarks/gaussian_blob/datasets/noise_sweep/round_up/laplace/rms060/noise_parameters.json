@@ -1,0 +1,22 @@
+{
+  "dataset": "round_up__laplace__rms060",
+  "case": "round_up",
+  "noise": "laplace",
+  "target_rms": 0.06,
+  "actual_rms": 0.05801922146067523,
+  "snr_db": 3.463675811339222,
+  "clipped_fraction": 0.012770657043305128,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 1.0,
+  "seed": 20261202,
+  "case_seed_index": 2,
+  "noise_seed_index": 1,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/round_up/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}

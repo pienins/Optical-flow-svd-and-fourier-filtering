@@ -1,0 +1,22 @@
+{
+  "dataset": "elongated_right__laplace__rms060",
+  "case": "elongated_right",
+  "noise": "laplace",
+  "target_rms": 0.06,
+  "actual_rms": 0.05815660620770251,
+  "snr_db": 5.111203434516938,
+  "clipped_fraction": 0.011946241911398708,
+  "expected_impulse_fraction": null,
+  "actual_changed_fraction": 0.9999948149991704,
+  "seed": 20261202,
+  "case_seed_index": 3,
+  "noise_seed_index": 1,
+  "independent_noise_per_frame": true,
+  "perlin_cell_sizes_px": null,
+  "truth_source": "../../../../clean/elongated_right/ground_truth",
+  "frames": 24,
+  "intensity_range": [
+    0,
+    1
+  ]
+}
